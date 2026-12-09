@@ -57,8 +57,14 @@ rsync -av --delete "v3/dist/" "static/archive/version3/"
 # Sync v4 dist -> /archive/version4 (already relative paths)
 rsync -av --delete "v4/dist/" "static/archive/version4/"
 
-# Sync v5 dist -> /archive/version5 (already relative paths)
+# Sync v5 dist -> /archive/version5 (rewrite root-relative stylesheet and dev-games refs)
 rsync -av --delete "v5/dist/" "static/archive/version5/"
+sed -i.bak 's|href="/styles/global.css"|href="styles/global.css"|g; s|href="/dev-games"|href="dev-games/"|g' "static/archive/version5/index.html"
+rm "static/archive/version5/index.html.bak"
+if [ -f "static/archive/version5/dev-games/index.html" ]; then
+    sed -i.bak 's|href="/styles/global.css"|href="../styles/global.css"|g' "static/archive/version5/dev-games/index.html"
+    rm "static/archive/version5/dev-games/index.html.bak"
+fi
 
 # v6 synced to root above
 

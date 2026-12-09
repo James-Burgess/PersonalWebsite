@@ -1,5 +1,3 @@
-import { allCvs } from "../../cv/cv-index.js";
-import { renderCV, renderPasswordForm } from "../../cv/template.js";
 import { renderContactForm } from "./contact-form.js";
 
 const BOT_PATTERN =
@@ -14,10 +12,6 @@ const BASE_HEADERS = {
 	"X-Content-Type-Options": "nosniff",
 	"Referrer-Policy": "no-referrer",
 };
-
-function findCvByPassword(password) {
-	return allCvs.find((cv) => cv.password === password) || null;
-}
 
 function negotiateRootTarget(url, request) {
 	const format = (url.searchParams.get("format") || "").toLowerCase();
@@ -113,28 +107,6 @@ export default {
 
 			return serveAsset(env, request, "/robots/", "text/html; charset=utf-8", {
 				Vary: "User-Agent",
-			});
-		}
-
-		if (url.pathname === "/resume") {
-			const password = url.searchParams.get("password");
-
-			if (!password) {
-				return new Response(renderPasswordForm(false), {
-					headers: { "Content-Type": "text/html" },
-				});
-			}
-
-			const cvData = findCvByPassword(password);
-
-			if (!cvData) {
-				return new Response(renderPasswordForm(true), {
-					headers: { "Content-Type": "text/html" },
-				});
-			}
-
-			return new Response(renderCV(cvData), {
-				headers: { "Content-Type": "text/html" },
 			});
 		}
 
