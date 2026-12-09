@@ -25,18 +25,22 @@ if [ "$GZIP_BYTES" -ge 14336 ]; then
 fi
 echo "PASS: dist/index.html gzipped size is ${GZIP_BYTES} bytes (< 14336)"
 
-# 3. 4-way polyglot execution checks
-SH_OUT="$(sh "$DIST_DIR/poly.html")"
-[ -n "$SH_OUT" ] || { echo "FAIL: sh dist/poly.html produced empty output"; exit 1; }
-echo "PASS: sh dist/poly.html exited 0"
+# 3. 4-way polyglot execution checks on dist/index.html
+SH_OUT="$(sh "$DIST_DIR/index.html")"
+[ -n "$SH_OUT" ] || { echo "FAIL: sh dist/index.html produced empty output"; exit 1; }
+echo "PASS: sh dist/index.html exited 0"
 
-PY_OUT="$(python3 "$DIST_DIR/poly.html")"
-[ -n "$PY_OUT" ] || { echo "FAIL: python3 dist/poly.html produced empty output"; exit 1; }
-echo "PASS: python3 dist/poly.html exited 0"
+BASH_OUT="$(bash "$DIST_DIR/index.html")"
+[ -n "$BASH_OUT" ] || { echo "FAIL: bash dist/index.html produced empty output"; exit 1; }
+echo "PASS: bash dist/index.html exited 0"
 
-NODE_OUT="$(node "$DIST_DIR/poly.html")"
-[ -n "$NODE_OUT" ] || { echo "FAIL: node dist/poly.html produced empty output"; exit 1; }
-echo "PASS: node dist/poly.html exited 0"
+PY_OUT="$(python3 "$DIST_DIR/index.html")"
+[ -n "$PY_OUT" ] || { echo "FAIL: python3 dist/index.html produced empty output"; exit 1; }
+echo "PASS: python3 dist/index.html exited 0"
+
+NODE_OUT="$(node "$DIST_DIR/index.html")"
+[ -n "$NODE_OUT" ] || { echo "FAIL: node dist/index.html produced empty output"; exit 1; }
+echo "PASS: node dist/index.html exited 0"
 
 # 4. resume.json validity
 if command -v jq >/dev/null 2>&1; then

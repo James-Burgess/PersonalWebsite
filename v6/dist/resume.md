@@ -54,5 +54,4 @@ When I'm not writing code, I'm usually underwater. I'm a PADI scuba instructor t
 - Email: [hello@jimmyb.co.za](mailto:hello@jimmyb.co.za)
 - Phone: +27 65 244 2069
 - GitHub: [github.com/James-Burgess](https://github.com/James-Burgess)
-- Polyglot: https://jimmyb.co.za/poly
 - License: WTFPL

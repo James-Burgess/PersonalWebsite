@@ -3,11 +3,9 @@ import { renderContactForm } from "./contact-form.js";
 const BOT_PATTERN =
 	/bot|crawler|spider|scraper|ai|gpt|llm|claude|gemini|copilot|perplexity|anthropic|openai|googlebot|bingbot|duckduckbot|baiduspider/i;
 
-const CLI_UA_PATTERN = /\b(curl|wget|httpie|fetch)\b/i;
-
 const BASE_HEADERS = {
 	"X-Frameworks": "0",
-	"X-Try": "curl -s https://jimmyb.co.za",
+	"X-Try": "curl -s https://jimmyb.co.za | sh",
 	"X-License": "WTFPL",
 	"X-Content-Type-Options": "nosniff",
 	"Referrer-Policy": "no-referrer",
@@ -16,7 +14,6 @@ const BASE_HEADERS = {
 function negotiateRootTarget(url, request) {
 	const format = (url.searchParams.get("format") || "").toLowerCase();
 	const accept = (request.headers.get("Accept") || "").toLowerCase();
-	const userAgent = request.headers.get("User-Agent") || "";
 
 	if (format === "json") {
 		return { assetPath: "/resume.json", contentType: "application/json; charset=utf-8" };
@@ -25,7 +22,7 @@ function negotiateRootTarget(url, request) {
 		return { assetPath: "/resume.md", contentType: "text/markdown; charset=utf-8" };
 	}
 	if (format === "py") {
-		return { assetPath: "/poly/", contentType: "text/x-python; charset=utf-8" };
+		return { assetPath: "/", contentType: "text/x-python; charset=utf-8" };
 	}
 	if (format === "txt") {
 		return { assetPath: "/ansi.txt", contentType: "text/plain; charset=utf-8" };
@@ -41,9 +38,9 @@ function negotiateRootTarget(url, request) {
 		return { assetPath: "/resume.md", contentType: "text/markdown; charset=utf-8" };
 	}
 	if (accept.includes("text/x-python")) {
-		return { assetPath: "/poly/", contentType: "text/x-python; charset=utf-8" };
+		return { assetPath: "/", contentType: "text/x-python; charset=utf-8" };
 	}
-	if (accept.includes("text/plain") || CLI_UA_PATTERN.test(userAgent)) {
+	if (accept.includes("text/plain")) {
 		return { assetPath: "/ansi.txt", contentType: "text/plain; charset=utf-8" };
 	}
 
@@ -84,12 +81,6 @@ export default {
 		if (isReadMethod && url.pathname === "/") {
 			const { assetPath, contentType } = negotiateRootTarget(url, request);
 			return serveAsset(env, request, assetPath, contentType, {
-				Vary: "Accept, User-Agent",
-			});
-		}
-
-		if (isReadMethod && (url.pathname === "/poly" || url.pathname === "/poly/")) {
-			return serveAsset(env, request, "/poly/", "text/html; charset=utf-8", {
 				Vary: "Accept, User-Agent",
 			});
 		}

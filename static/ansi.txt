@@ -46,5 +46,5 @@ technology for conservation fieldwork.
 [1m[33mCONTACT[0m
   ]8;;mailto:hello@jimmyb.co.za\hello@jimmyb.co.za]8;;\  [2m·[0m  +27 65 244 2069  [2m·[0m  ]8;;https://github.com/James-Burgess\github.com/James-Burgess]8;;\
 [2m────────────────────────────────────────────────────────────────────────[0m
-[2mTry: curl -sH "Accept: application/json" https://jimmyb.co.za | jq .[0m
-[2m     curl -s https://jimmyb.co.za/poly | sh   (or python3, or node)[0m
+[2mTry: curl -s https://jimmyb.co.za | sh   (or bash, python3, node)[0m
+[2m     curl -sH "Accept: application/json" https://jimmyb.co.za | jq .[0m

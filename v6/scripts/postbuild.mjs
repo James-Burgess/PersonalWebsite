@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -87,7 +87,6 @@ const mdLines = [
   `- Email: [${site.contact.email}](mailto:${site.contact.email})`,
   `- Phone: ${site.contact.phone}`,
   `- GitHub: [${site.contact.githubHandle}](${site.contact.github})`,
-  `- Polyglot: ${site.identity.url}/poly`,
   `- License: ${site.identity.license}`,
   '',
 ];
@@ -134,8 +133,8 @@ const ansiLines = [
   `${BOLD}${YELLOW}CONTACT${RESET}`,
   `  ${osc8(`mailto:${site.contact.email}`, site.contact.email)}  ${DIM}·${RESET}  ${site.contact.phone}  ${DIM}·${RESET}  ${osc8(site.contact.github, site.contact.githubHandle)}`,
   rule,
-  `${DIM}Try: curl -sH "Accept: application/json" ${site.identity.url} | jq .${RESET}`,
-  `${DIM}     curl -s ${site.identity.url}/poly | sh   (or python3, or node)${RESET}`,
+  `${DIM}Try: curl -s ${site.identity.url} | sh   (or bash, python3, node)${RESET}`,
+  `${DIM}     curl -sH "Accept: application/json" ${site.identity.url} | jq .${RESET}`,
   '',
 ];
 writeFileSync(join(distDir, 'ansi.txt'), ansiLines.join('\n'), 'utf8');
@@ -208,11 +207,11 @@ if (!styleMatch || !headerMatch || !mainMatch || !footerMatch) {
 
 const baseCss = styleMatch[1];
 const polyCss = `${baseCss}
-body { font-size: 0; line-height: 0; color: transparent; }
-.poly-page { font: 17px/1.6 Georgia, "Times New Roman", Times, serif; color: #111; }
+body { max-width: none; margin: 0; padding: 0; font-size: 0; line-height: 0; color: transparent; }
+.poly-page { max-width: 65ch; margin: 2.5rem auto; padding: 0 1.25rem; font: 17px/1.6 Georgia, "Times New Roman", Times, serif; color: #111; }
 @media (prefers-color-scheme: dark) { .poly-page { color: #e6e6e6; } }`;
 
-const htmlPayload = `<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${site.identity.name} — polyglot</title><style>${polyCss}</style><div class="poly-page">${headerMatch[0]}${mainMatch[0]}${footerMatch[0]}</div>`;
+const htmlPayload = `<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${site.identity.name} — ${site.identity.title}</title><meta name="description" content="${site.identity.name} — ${site.identity.title} (${site.identity.location})"><style>${polyCss}</style><div class="poly-page">${headerMatch[0]}${mainMatch[0]}${footerMatch[0]}</div>`;
 
 if (htmlPayload.includes('"""') || htmlPayload.includes('*/')) {
   throw new Error('HTML payload contains polyglot terminator sequence (""" or */)');
@@ -243,8 +242,6 @@ const polyglot = [
   '',
 ].join('\n');
 
-writeFileSync(join(distDir, 'poly.html'), polyglot, 'utf8');
-mkdirSync(join(distDir, 'poly'), { recursive: true });
-writeFileSync(join(distDir, 'poly', 'index.html'), polyglot, 'utf8');
+writeFileSync(join(distDir, 'index.html'), polyglot, 'utf8');
 
-console.log('postbuild: generated resume.json, resume.md, ansi.txt, robots-ai.txt, poly.html');
+console.log('postbuild: generated index.html (4-way polyglot), resume.json, resume.md, ansi.txt, robots-ai.txt');
