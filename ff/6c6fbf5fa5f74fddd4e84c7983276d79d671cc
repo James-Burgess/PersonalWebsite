@@ -1,0 +1,58 @@
+deploy.sh
+  h_db679823ff3b08 22,28-35,38,59-62,72
+v6/.astro/content-assets.mjs
+  h_db679823ff3b08 1
+v6/.astro/content-modules.mjs
+  h_db679823ff3b08 1
+v6/.astro/content.d.ts
+  h_db679823ff3b08 1-199
+v6/.astro/types.d.ts
+  h_db679823ff3b08 1-2
+v6/astro.config.mjs
+  h_db679823ff3b08 1-15
+v6/bun.lock
+  h_db679823ff3b08 1-798
+v6/dist/_astro/Layout.astro_astro_type_script_index_0_lang.DA6i0YuB.js
+  h_db679823ff3b08 1-29
+v6/dist/dev-games/index.html
+  h_db679823ff3b08 1-11
+v6/dist/index.html
+  h_db679823ff3b08 1-51
+v6/dist/styles/global.css
+  h_db679823ff3b08 1-383
+v6/package.json
+  h_db679823ff3b08 1-21
+v6/public/styles/global.css
+  h_db679823ff3b08 1-383
+v6/src/components/Header.astro
+  h_db679823ff3b08 1-110
+v6/src/data/site.yaml
+  h_db679823ff3b08 1-14
+v6/src/layouts/Layout.astro
+  h_db679823ff3b08 1-25
+v6/src/pages/dev-games.astro
+  h_db679823ff3b08 1-9
+v6/src/pages/index.astro
+  h_db679823ff3b08 1-53
+v6/src/scripts/animations.js
+  h_db679823ff3b08 1-35
+v6/src/sections/01-tldr.md
+  h_db679823ff3b08 1-14
+v6/src/sections/02-experience.md
+  h_db679823ff3b08 1-18
+v6/src/sections/03-selected-work.md
+  h_db679823ff3b08 1-18
+v6/src/sections/04-availability.md
+  h_db679823ff3b08 1-10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ff6c6fbf5fa5f74fddd4e84c7983276d79d671cc",
+  "prompts": {},
+  "humans": {
+    "h_db679823ff3b08": {
+      "author": "James-Burgess <mail@jimmyb.co.za>"
+    }
+  }
+}
