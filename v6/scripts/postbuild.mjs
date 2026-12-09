@@ -87,6 +87,7 @@ const mdLines = [
   `- Email: [${site.contact.email}](mailto:${site.contact.email})`,
   `- Phone: ${site.contact.phone}`,
   `- GitHub: [${site.contact.githubHandle}](${site.contact.github})`,
+  `- Hugging Face: [${site.contact.huggingfaceHandle}](${site.contact.huggingface})`,
   `- License: ${site.identity.license}`,
   '',
 ];
@@ -123,15 +124,16 @@ const ansiLines = [
   ]),
   '',
   `${BOLD}${YELLOW}SELECTED WORK${RESET}`,
-  ...site.work.map(
-    (item) =>
-      `  ${CYAN}${osc8(absUrl(item.url), item.name)}${RESET} ${DIM}[${item.tag}]${RESET} — ${absUrl(item.url)}`.length <= 999
-        ? `  ${CYAN}${osc8(absUrl(item.url), item.name.padEnd(15))}${RESET} ${DIM}[${item.tag.padEnd(12)}]${RESET} ${osc8(absUrl(item.url), absUrl(item.url).replace(/^https?:\/\//, ''))}`
-        : ''
-  ),
+  ...site.work.map((item) => {
+    const full = absUrl(item.url);
+    const shortUrl = full.replace(/^https?:\/\//, '');
+    const label = item.name.length > 22 ? `${item.name.slice(0, 21)}…` : item.name;
+    return `  ${CYAN}${osc8(full, label.padEnd(22))}${RESET} ${DIM}[${item.tag.padEnd(14)}]${RESET} ${osc8(full, shortUrl.slice(0, 34))}`;
+  }),
   '',
   `${BOLD}${YELLOW}CONTACT${RESET}`,
-  `  ${osc8(`mailto:${site.contact.email}`, site.contact.email)}  ${DIM}·${RESET}  ${site.contact.phone}  ${DIM}·${RESET}  ${osc8(site.contact.github, site.contact.githubHandle)}`,
+  `  ${osc8(`mailto:${site.contact.email}`, site.contact.email)}  ${DIM}·${RESET}  ${site.contact.phone}`,
+  `  ${osc8(site.contact.github, site.contact.githubHandle)}  ${DIM}·${RESET}  ${osc8(site.contact.huggingface, site.contact.huggingfaceHandle)}`,
   rule,
   `${DIM}Try: curl -s ${site.identity.url} | sh   (or bash, python3, node)${RESET}`,
   `${DIM}     curl -sH "Accept: application/json" ${site.identity.url} | jq .${RESET}`,
@@ -172,6 +174,7 @@ const robotsAiLines = [
   `- Email: ${site.contact.email}`,
   `- Phone: ${site.contact.phone}`,
   `- GitHub: ${site.contact.github}`,
+  `- Hugging Face: ${site.contact.huggingface}`,
   `- Location: ${site.identity.location}`,
   '',
 ];
@@ -191,7 +194,7 @@ const cliProfileLines = [
   'Selected Work:',
   ...site.work.map((item) => `  - ${item.name} [${item.tag}]: ${absUrl(item.url)}`),
   '',
-  `Contact: ${site.contact.email} | ${site.contact.phone} | ${site.contact.github}`,
+  `Contact: ${site.contact.email} | ${site.contact.phone} | ${site.contact.github} | ${site.contact.huggingface}`,
   `License: ${site.identity.license}`,
 ];
 const cliProfileText = cliProfileLines.join('\n');

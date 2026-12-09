@@ -1,24 +1,25 @@
 # James Burgess (Jimmy)
 
-Senior Software Engineer · Shipping since 2013 · Cape Town, South Africa · https://jimmyb.co.za
+Software Craftsman · Shipping since 2013 · Cape Town, South Africa · https://jimmyb.co.za
 
-> Senior software engineer shipping production systems since 2013.
+> Software craftsman shipping production systems since 2013 — passionate about conservation technology, machine learning, and computer vision.
 
-I build across the stack: frontend, backend, firmware, data pipelines, and cloud infrastructure. Most of my career has been spent taking messy or regulated systems from discovery to quiet, profitable production.
+I build end-to-end across computer vision and ML pipelines, offline-first mobile apps, regulated backends, and cloud infrastructure. Most of my career has been spent taking messy, high-stakes systems from discovery to quiet, reliable production.
 
-Outside of consulting and Head of Engineering work at Crossroads Health, my free time is dedicated to The Field Company — building offline-first technology for conservation fieldwork.
+Conservation technology is my passion. Alongside Head of Engineering work at Crossroads Health and running Cloud Intelligence, my free time is dedicated to The Field Company — building open wildlife re-identification models, permissive datasets, and offline-first field tools — and contributing as a maintainer on the Ingwe Research Program leopard tracking app.
 
 ## Ventures
 
-- **[The Field Company](https://thefieldcompany.com)** (Founder) — Offline-first conservation fieldwork technology — software built to work on boats and in remote reserves where there is no signal, not just in a demo.
-- **[Cloud Intelligence](https://CloudIntelligence.africa)** (Principal / Consultancy) — Software engineering consultancy shipping clean, maintainable production systems for regulated and data-heavy teams.
+- **[The Field Company](https://thefieldco.com)** (Founder) — Conservation technology built for the field, not just a demo — offline-first mobile data collection (Field Log), open wildlife computer vision & individual re-identification, permissive datasets, and bioinformatics tooling.
+- **[Ingwe Research Program](https://ingweresearchprogram.org)** (Contributor & Maintainer) — Citizen-science and conservation mobile app tracking and identifying individual leopards across South Africa (Greater Kruger / Hoedspruit). Maintaining the live .NET MAUI / ASP.NET Core / AI coat-pattern-matching stack and architecting the Django + Flutter + Terraform rewrite.
+- **[Cloud Intelligence](https://CloudIntelligence.africa)** (Founder / Principal) — Software consultancy shipping clean production systems across healthcare (Right Refund, Crossfire, offline PatientIntake), cloud data engineering, and private/local AI.
 
 ## Experience
 
 ### Head of Engineering — Crossroads Health (via [Cloud Intelligence](https://CloudIntelligence.africa))
 *2020 — Present*
 
-Regulated medical finance (HIPAA). Architected and shipped 4 greenfield platforms from discovery to profitable production. Built and led a cross-functional team of 6 engineers, designers, and QA with full audit trails and zero-downtime CI/CD.
+HIPAA-regulated US medical finance for hospitals and health systems. Architected and shipped 4 greenfield platforms from discovery to profitable production while leading a team of 6: Right Refund (digital medical-overpayment disbursement replacing paper checks with instant virtual/debit payouts), Crossfire (credit-balance resolution platform + multi-schema MSSQL-to-PostgreSQL ETL and task orchestration), and the Provider Portal (embedded Metabase analytics).
 
 ### Software Craftsman — Prodigy Finance, Analytix Engine, S.A. Taxi, DotModus, Google, Booking.com, Skimlinks, Hout Bay Academy, MTN, Dentsu Aegis
 *2013 — 2020*
@@ -27,7 +28,11 @@ Built event-driven IFRS9 financial risk engines (CQRS), a Go-based MQTT ingestio
 
 ## Selected Work
 
-- **[Field Log](https://thefieldco.com/field-log)** `[conservation]` — Offline-first research logger for conservation fieldwork. IndexedDB, camera integration, and GPS tagging — runs for weeks without a network and syncs when one appears.
+- **[Open Wildlife Re-ID & open-wild](https://thefieldco.com)** `[ml / cv]` — End-to-end computer vision stack for individual animal identification: detection, segmentation masking, embedding model training, ONNX 440px exports, FAISS HNSW/IVF-PQ gallery search, classical Hessian-Affine SIFT + LNBNN + RANSAC pattern matching, a Vue 3 human-in-the-loop verification UI, and a curated CLI over permissive multi-species wildlife datasets.
+- **[MiewID ONNX / PyTorch Spaces](https://huggingface.co/james-burgess)** `[ml / hf]` — Public MIT-licensed Gradio Spaces on Hugging Face extracting 2152-dim wildlife re-ID embeddings (EfficientNetV2-M) and benchmarking side-by-side ONNX vs. PyTorch runtime parity (per-dimension diff histograms, cosine similarity, and latency).
+- **[Field Log](https://github.com/The-Field-Company/fieldlog-mobile)** `[conservation]` — Offline-first Flutter + PowerSync mobile app for scientific field data collection, paired with a Django ingestion API and admin dashboard. Ships reproducible per-ABI Android APKs built inside F-Droid's build server image alongside Play Store bundles.
+- **[biox](https://github.com/The-Field-Company/biox)** `[bioinformatics]` — MIT-licensed Python CLI that reconciles mismatched biological identifiers across FASTA, Newick, and CSV files in layers (exact, normalized, fuzzy, NCBI taxids/assemblies, and GBIF backbone) before pipelines silently break.
+- **[benchmark & agent harnesses](https://github.com/James-Burgess/benchmark)** `[ai / tooling]` — Public CI-gated AI harness benchmark suite (100-point rubric, live mock-Ollama smoke gate, file+line audit JSON) alongside deterministic fresh-context specialist harness work (yaah in Go, AgentFlow) — scoring 89.4/100 with 78/78 tests passing.
 - **[data-migration](https://CloudIntelligence.africa)** `[data]` — Unified fourteen disparate MSSQL schemas into one PostgreSQL pipeline (Python, SQLAlchemy, Alembic, pandas) live in production. Cut a week-long ETL run down to one minute; untouched for years.
 - **[dev-games](https://jimmyb.co.za/dev-games/)** `[games]` — Seven games and tools built for developers — password-cracking servers, competitive code benchmarking, Twitch bots, buzzword bingo, and office foosball scoring.
 - **[whereami](https://github.com/James-Burgess/whereami)** `[iot]` — Live satellite tracker via SPOT beacon with HTML5 map rendering, built to track remote fieldwork across the world.
@@ -54,4 +59,5 @@ When I'm not writing code, I'm usually underwater. I'm a PADI scuba instructor t
 - Email: [hello@jimmyb.co.za](mailto:hello@jimmyb.co.za)
 - Phone: +27 65 244 2069
 - GitHub: [github.com/James-Burgess](https://github.com/James-Burgess)
+- Hugging Face: [huggingface.co/james-burgess](https://huggingface.co/james-burgess)
 - License: WTFPL

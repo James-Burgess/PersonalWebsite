@@ -71,7 +71,8 @@ const { identity, tldr, ventures, experience, work, offScreen, contact } = site;
       <p>
         <a href={`mailto:${contact.email}`}>{contact.email}</a> ·
         <a href={`tel:${contact.phone.replace(/\s+/g, '')}`}>{contact.phone}</a> ·
-        <a href={contact.github}>{contact.githubHandle}</a>
+        <a href={contact.github}>{contact.githubHandle}</a> ·
+        <a href={contact.huggingface}>{contact.huggingfaceHandle}</a>
       </p>
     </section>
   </main>

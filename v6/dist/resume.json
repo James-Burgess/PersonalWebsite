@@ -2,7 +2,7 @@
   "identity": {
     "name": "James Burgess",
     "nickname": "Jimmy",
-    "title": "Senior Software Engineer",
+    "title": "Software Craftsman",
     "since": 2013,
     "location": "Cape Town, South Africa",
     "url": "https://jimmyb.co.za",
@@ -10,24 +10,30 @@
     "licenseUrl": "https://www.wtfpl.net/"
   },
   "tldr": {
-    "headline": "Senior software engineer shipping production systems since 2013.",
+    "headline": "Software craftsman shipping production systems since 2013 — passionate about conservation technology, machine learning, and computer vision.",
     "paragraphs": [
-      "I build across the stack: frontend, backend, firmware, data pipelines, and cloud infrastructure. Most of my career has been spent taking messy or regulated systems from discovery to quiet, profitable production.",
-      "Outside of consulting and Head of Engineering work at Crossroads Health, my free time is dedicated to The Field Company — building offline-first technology for conservation fieldwork."
+      "I build end-to-end across computer vision and ML pipelines, offline-first mobile apps, regulated backends, and cloud infrastructure. Most of my career has been spent taking messy, high-stakes systems from discovery to quiet, reliable production.",
+      "Conservation technology is my passion. Alongside Head of Engineering work at Crossroads Health and running Cloud Intelligence, my free time is dedicated to The Field Company — building open wildlife re-identification models, permissive datasets, and offline-first field tools — and contributing as a maintainer on the Ingwe Research Program leopard tracking app."
     ]
   },
   "ventures": [
     {
       "name": "The Field Company",
-      "url": "https://thefieldcompany.com",
+      "url": "https://thefieldco.com",
       "role": "Founder",
-      "description": "Offline-first conservation fieldwork technology — software built to work on boats and in remote reserves where there is no signal, not just in a demo."
+      "description": "Conservation technology built for the field, not just a demo — offline-first mobile data collection (Field Log), open wildlife computer vision & individual re-identification, permissive datasets, and bioinformatics tooling."
+    },
+    {
+      "name": "Ingwe Research Program",
+      "url": "https://ingweresearchprogram.org",
+      "role": "Contributor & Maintainer",
+      "description": "Citizen-science and conservation mobile app tracking and identifying individual leopards across South Africa (Greater Kruger / Hoedspruit). Maintaining the live .NET MAUI / ASP.NET Core / AI coat-pattern-matching stack and architecting the Django + Flutter + Terraform rewrite."
     },
     {
       "name": "Cloud Intelligence",
       "url": "https://CloudIntelligence.africa",
-      "role": "Principal / Consultancy",
-      "description": "Software engineering consultancy shipping clean, maintainable production systems for regulated and data-heavy teams."
+      "role": "Founder / Principal",
+      "description": "Software consultancy shipping clean production systems across healthcare (Right Refund, Crossfire, offline PatientIntake), cloud data engineering, and private/local AI."
     }
   ],
   "experience": [
@@ -37,7 +43,7 @@
       "via": "Cloud Intelligence",
       "viaUrl": "https://CloudIntelligence.africa",
       "period": "2020 — Present",
-      "summary": "Regulated medical finance (HIPAA). Architected and shipped 4 greenfield platforms from discovery to profitable production. Built and led a cross-functional team of 6 engineers, designers, and QA with full audit trails and zero-downtime CI/CD."
+      "summary": "HIPAA-regulated US medical finance for hospitals and health systems. Architected and shipped 4 greenfield platforms from discovery to profitable production while leading a team of 6: Right Refund (digital medical-overpayment disbursement replacing paper checks with instant virtual/debit payouts), Crossfire (credit-balance resolution platform + multi-schema MSSQL-to-PostgreSQL ETL and task orchestration), and the Provider Portal (embedded Metabase analytics)."
     },
     {
       "role": "Software Craftsman",
@@ -48,10 +54,34 @@
   ],
   "work": [
     {
+      "name": "Open Wildlife Re-ID & open-wild",
+      "url": "https://thefieldco.com",
+      "tag": "ml / cv",
+      "description": "End-to-end computer vision stack for individual animal identification: detection, segmentation masking, embedding model training, ONNX 440px exports, FAISS HNSW/IVF-PQ gallery search, classical Hessian-Affine SIFT + LNBNN + RANSAC pattern matching, a Vue 3 human-in-the-loop verification UI, and a curated CLI over permissive multi-species wildlife datasets."
+    },
+    {
+      "name": "MiewID ONNX / PyTorch Spaces",
+      "url": "https://huggingface.co/james-burgess",
+      "tag": "ml / hf",
+      "description": "Public MIT-licensed Gradio Spaces on Hugging Face extracting 2152-dim wildlife re-ID embeddings (EfficientNetV2-M) and benchmarking side-by-side ONNX vs. PyTorch runtime parity (per-dimension diff histograms, cosine similarity, and latency)."
+    },
+    {
       "name": "Field Log",
-      "url": "https://thefieldco.com/field-log",
+      "url": "https://github.com/The-Field-Company/fieldlog-mobile",
       "tag": "conservation",
-      "description": "Offline-first research logger for conservation fieldwork. IndexedDB, camera integration, and GPS tagging — runs for weeks without a network and syncs when one appears."
+      "description": "Offline-first Flutter + PowerSync mobile app for scientific field data collection, paired with a Django ingestion API and admin dashboard. Ships reproducible per-ABI Android APKs built inside F-Droid's build server image alongside Play Store bundles."
+    },
+    {
+      "name": "biox",
+      "url": "https://github.com/The-Field-Company/biox",
+      "tag": "bioinformatics",
+      "description": "MIT-licensed Python CLI that reconciles mismatched biological identifiers across FASTA, Newick, and CSV files in layers (exact, normalized, fuzzy, NCBI taxids/assemblies, and GBIF backbone) before pipelines silently break."
+    },
+    {
+      "name": "benchmark & agent harnesses",
+      "url": "https://github.com/James-Burgess/benchmark",
+      "tag": "ai / tooling",
+      "description": "Public CI-gated AI harness benchmark suite (100-point rubric, live mock-Ollama smoke gate, file+line audit JSON) alongside deterministic fresh-context specialist harness work (yaah in Go, AgentFlow) — scoring 89.4/100 with 78/78 tests passing."
     },
     {
       "name": "data-migration",
@@ -146,6 +176,8 @@
     "email": "hello@jimmyb.co.za",
     "phone": "+27 65 244 2069",
     "github": "https://github.com/James-Burgess",
-    "githubHandle": "github.com/James-Burgess"
+    "githubHandle": "github.com/James-Burgess",
+    "huggingface": "https://huggingface.co/james-burgess",
+    "huggingfaceHandle": "huggingface.co/james-burgess"
   }
 }
