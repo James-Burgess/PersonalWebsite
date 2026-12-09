@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+
+const { identity, tldr, ventures, experience, work, offScreen, contact } = site;
+---
+<Base title={`${identity.name} — ${identity.title}`}>
+  <header>
+    <h1>{identity.name} ({identity.nickname})</h1>
+    <p class="meta">
+      {identity.title} · Shipping since {identity.since} · {identity.location}
+    </p>
+  </header>
+
+  <main>
+    <section id="tldr">
+      <p><strong>{tldr.headline}</strong></p>
+      {tldr.paragraphs.map((para) => <p>{para}</p>)}
+    </section>
+
+    <section id="ventures">
+      <h2>Ventures</h2>
+      <ul>
+        {ventures.map((v) => (
+          <li>
+            <a href={v.url}><strong>{v.name}</strong></a> ({v.role}) — {v.description}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      {experience.map((job) => (
+        <article>
+          <h3>
+            {job.role}, {job.company}
+            {job.via && (
+              <>
+                {' '}<small>(via <a href={job.viaUrl}>{job.via}</a>)</small>
+              </>
+            )}
+          </h3>
+          <p class="meta">{job.period}</p>
+          <p>{job.summary}</p>
+        </article>
+      ))}
+    </section>
+
+    <section id="work">
+      <h2>Selected Work</h2>
+      <dl>
+        {work.map((item) => (
+          <>
+            <dt>
+              <a href={item.url}>{item.name}</a> <small>[{item.tag}]</small>
+            </dt>
+            <dd>{item.description}</dd>
+          </>
+        ))}
+      </dl>
+    </section>
+
+    <section id="off-screen">
+      <h2>Off-Screen</h2>
+      <p>{offScreen}</p>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>
+        <a href={`mailto:${contact.email}`}>{contact.email}</a> ·
+        <a href={`tel:${contact.phone.replace(/\s+/g, '')}`}>{contact.phone}</a> ·
+        <a href={contact.github}>{contact.githubHandle}</a> ·
+        <a href={contact.huggingface}>{contact.huggingfaceHandle}</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      <a href="/?format=json">[json]</a> ·
+      <a href="/?format=md">[md]</a> ·
+      <a href="/?format=txt">[txt]</a> ·
+      <a href="/archive/">[archive]</a> ·
+      <a href={identity.licenseUrl}>{identity.license}</a>
+    </p>
+  </footer>
+</Base>

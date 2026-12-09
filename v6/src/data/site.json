@@ -1,0 +1,191 @@
+{
+  "identity": {
+    "name": "James Burgess",
+    "nickname": "Jimmy",
+    "title": "Software Craftsman",
+    "since": 2013,
+    "location": "Cape Town, South Africa",
+    "url": "https://jimmyb.co.za",
+    "license": "WTFPL",
+    "licenseUrl": "https://www.wtfpl.net/"
+  },
+  "tldr": {
+    "headline": "Software craftsman shipping production systems since 2013 — passionate about conservation technology, machine learning, and computer vision.",
+    "paragraphs": [
+      "I build end-to-end across computer vision and ML pipelines, offline-first mobile apps, regulated backends, and cloud infrastructure. Most of my career has been spent taking messy, high-stakes systems from discovery to quiet, reliable production.",
+      "Conservation technology is my passion. Alongside Head of Engineering work at Crossroads Health and running Cloud Intelligence, my free time is dedicated to The Field Company — building open wildlife re-identification models, permissive datasets, and offline-first field tools — and contributing as a maintainer on the Ingwe Research Program leopard tracking app."
+    ]
+  },
+  "ventures": [
+    {
+      "name": "The Field Company",
+      "url": "https://thefieldco.com",
+      "role": "Founder",
+      "description": "Conservation technology built for the field, not just a demo — offline-first mobile data collection (Field Log), open wildlife computer vision & individual re-identification, permissive datasets, and bioinformatics tooling."
+    },
+    {
+      "name": "Ingwe Research Program",
+      "url": "https://ingweresearchprogram.org",
+      "role": "Contributor & Maintainer",
+      "description": "Citizen-science and conservation mobile app tracking and identifying individual leopards across South Africa (Greater Kruger / Hoedspruit). Maintaining the live .NET MAUI / ASP.NET Core / AI coat-pattern-matching stack and architecting the Django + Flutter + Terraform rewrite."
+    },
+    {
+      "name": "Cloud Intelligence",
+      "url": "https://CloudIntelligence.africa",
+      "role": "Founder / Principal",
+      "description": "Software consultancy shipping clean production systems across healthcare (Right Refund, Crossfire, offline PatientIntake), cloud data engineering, and private/local AI."
+    }
+  ],
+  "experience": [
+    {
+      "role": "Head of Engineering",
+      "company": "Crossroads Health",
+      "via": "Cloud Intelligence",
+      "viaUrl": "https://CloudIntelligence.africa",
+      "period": "2020 — Present",
+      "summary": "HIPAA-regulated US medical finance for hospitals and health systems. Architected and shipped 4 greenfield platforms from discovery to profitable production while leading a team of 6: Right Refund (digital medical-overpayment disbursement replacing paper checks with instant virtual/debit payouts), Crossfire (credit-balance resolution platform + multi-schema MSSQL-to-PostgreSQL ETL and task orchestration), and the Provider Portal (embedded Metabase analytics)."
+    },
+    {
+      "role": "Software Craftsman",
+      "company": "Prodigy Finance, Analytix Engine, S.A. Taxi, DotModus, Google, Booking.com, Skimlinks, Hout Bay Academy, MTN, Dentsu Aegis",
+      "period": "2013 — 2020",
+      "summary": "Built event-driven IFRS9 financial risk engines (CQRS), a Go-based MQTT ingestion pipeline handling 30,000 concurrent streams, a 3PB/day AWS-to-GCP data pipeline migration under deadline, and PCI-conscious verification platforms. Taught A-Level Computer Science at Hout Bay Academy."
+    }
+  ],
+  "work": [
+    {
+      "name": "Open Wildlife Re-ID & open-wild",
+      "url": "https://thefieldco.com",
+      "tag": "ml / cv",
+      "description": "End-to-end computer vision stack for individual animal identification: detection, segmentation masking, embedding model training, ONNX 440px exports, FAISS HNSW/IVF-PQ gallery search, classical Hessian-Affine SIFT + LNBNN + RANSAC pattern matching, a Vue 3 human-in-the-loop verification UI, and a curated CLI over permissive multi-species wildlife datasets."
+    },
+    {
+      "name": "MiewID ONNX / PyTorch Spaces",
+      "url": "https://huggingface.co/james-burgess",
+      "tag": "ml / hf",
+      "description": "Public MIT-licensed Gradio Spaces on Hugging Face extracting 2152-dim wildlife re-ID embeddings (EfficientNetV2-M) and benchmarking side-by-side ONNX vs. PyTorch runtime parity (per-dimension diff histograms, cosine similarity, and latency)."
+    },
+    {
+      "name": "Field Log",
+      "url": "https://github.com/The-Field-Company/fieldlog-mobile",
+      "tag": "conservation",
+      "description": "Offline-first Flutter + PowerSync mobile app for scientific field data collection, paired with a Django ingestion API and admin dashboard. Ships reproducible per-ABI Android APKs built inside F-Droid's build server image alongside Play Store bundles."
+    },
+    {
+      "name": "biox",
+      "url": "https://github.com/The-Field-Company/biox",
+      "tag": "bioinformatics",
+      "description": "MIT-licensed Python CLI that reconciles mismatched biological identifiers across FASTA, Newick, and CSV files in layers (exact, normalized, fuzzy, NCBI taxids/assemblies, and GBIF backbone) before pipelines silently break."
+    },
+    {
+      "name": "benchmark & agent harnesses",
+      "url": "https://github.com/James-Burgess/benchmark",
+      "tag": "ai / tooling",
+      "description": "Public CI-gated AI harness benchmark suite (100-point rubric, live mock-Ollama smoke gate, file+line audit JSON) alongside deterministic fresh-context specialist harness work (yaah in Go, AgentFlow) — scoring 89.4/100 with 78/78 tests passing."
+    },
+    {
+      "name": "data-migration",
+      "url": "https://CloudIntelligence.africa",
+      "tag": "data",
+      "description": "Unified fourteen disparate MSSQL schemas into one PostgreSQL pipeline (Python, SQLAlchemy, Alembic, pandas) live in production. Cut a week-long ETL run down to one minute; untouched for years."
+    },
+    {
+      "name": "dev-games",
+      "url": "/dev-games/",
+      "tag": "games",
+      "description": "Seven games and tools built for developers — password-cracking servers, competitive code benchmarking, Twitch bots, buzzword bingo, and office foosball scoring."
+    },
+    {
+      "name": "whereami",
+      "url": "https://github.com/James-Burgess/whereami",
+      "tag": "iot",
+      "description": "Live satellite tracker via SPOT beacon with HTML5 map rendering, built to track remote fieldwork across the world."
+    },
+    {
+      "name": "Mountain",
+      "url": "https://github.com/James-Burgess/Mountain",
+      "tag": "ui",
+      "description": "Minimal JavaScript UI framework exploring lightweight reactivity and zero-bloat DOM updates."
+    },
+    {
+      "name": "runt",
+      "url": "https://github.com/James-Burgess/runt",
+      "tag": "tooling",
+      "description": "Small, fast developer utility and runtime experiment built for stripping away unnecessary tooling overhead."
+    },
+    {
+      "name": "robots",
+      "url": "/robots/",
+      "tag": "edge",
+      "description": "User-Agent-aware endpoint serving plain-text structured notes to crawlers and LLMs while keeping humans out."
+    }
+  ],
+  "devGames": [
+    {
+      "name": "guessor",
+      "lang": "Python / Erlang",
+      "url": "https://github.com/James-Burgess/guessor",
+      "demo": null,
+      "description": "Password-cracking game built for a PyCon talk. Devs compete to brute-force the password while the server architecture evolves underneath them — from a single Bottle server through multiple frameworks and languages, ending at Erlang OTP."
+    },
+    {
+      "name": "binarycodesearchclash",
+      "lang": "Python",
+      "url": "https://github.com/James-Burgess/binarycodesearchclash",
+      "demo": null,
+      "description": "Code Clash with a new mode: players solve a programming challenge within 15 minutes, solutions are benchmarked in Docker-isolated runners, and the fastest mean runtime wins."
+    },
+    {
+      "name": "crack-me",
+      "lang": "Python",
+      "url": "https://github.com/James-Burgess/crack-me",
+      "demo": null,
+      "description": "Password-cracking challenge built for dev friends and Twitch streams. Deployed on Kubernetes with Bottle, MongoDB, and Redis. Least guesses wins."
+    },
+    {
+      "name": "BetterCOC",
+      "lang": "Python",
+      "url": "https://github.com/James-Burgess/BetterCOC",
+      "demo": null,
+      "description": "General-purpose Twitch bot for Clash of Code streamers. Manages game sessions and greets players via Docker Compose."
+    },
+    {
+      "name": "round-robin",
+      "lang": "Python",
+      "url": "https://github.com/James-Burgess/round-robin",
+      "demo": null,
+      "description": "Live tournament scoring for office foosball. Add teams, input results, and see standings update in real time."
+    },
+    {
+      "name": "Backgammon",
+      "lang": "Vue",
+      "url": "https://github.com/James-Burgess/Backgammon",
+      "demo": null,
+      "description": "Online backgammon weekend project built with Vue 3 and Vite."
+    },
+    {
+      "name": "ai-buzzword-bingo",
+      "lang": "HTML",
+      "url": "https://github.com/James-Burgess/ai-buzzword-bingo",
+      "demo": null,
+      "description": "Single-file HTML buzzword bingo built as a joke for an AI conference. Click tiles as you hear the buzzwords; supports light and dark themes."
+    }
+  ],
+  "offScreen": "When I'm not writing code, I'm usually underwater. I'm a PADI scuba instructor trading dive instruction for boat time and tank refills somewhere warm. I'm also a qualified butler — strictly reserved for my future wife or an adventure client who needs a mountain butler.",
+  "contact": {
+    "email": "hello@jimmyb.co.za",
+    "phone": "+27 65 244 2069",
+    "github": "https://github.com/James-Burgess",
+    "githubHandle": "github.com/James-Burgess",
+    "huggingface": "https://huggingface.co/james-burgess",
+    "huggingfaceHandle": "huggingface.co/james-burgess"
+  },
+  "robots": {
+    "summary": "James Burgess (Jimmy) is a software craftsman based in Cape Town, South Africa, shipping production systems since 2013. Conservation technology, machine learning, and computer vision are his passion: he founded The Field Company (Field Log, Open Wildlife Re-ID, open-wild, biox) and contributes as a maintainer to the Ingwe Research Program leopard conservation app, alongside Head of Engineering work at Crossroads Health (Right Refund, Crossfire) via Cloud Intelligence.",
+    "stack": [
+      "ML & Vision: PyTorch, ONNX, FAISS (HNSW/IVF-PQ), EfficientNetV2, Hessian-Affine SIFT / LNBNN / RANSAC, Gradio, Hugging Face",
+      "Languages & Mobile: Python, Go, TypeScript, Dart / Flutter (PowerSync, F-Droid reproducible builds), C# / .NET MAUI, SQL",
+      "Systems & Infra: HIPAA/POPIA-compliant backends (Django, FastAPI), event-driven CQRS, high-throughput MQTT, Cloudflare Workers, AWS, GCP, Azure, Terraform, Docker, Kubernetes, PostgreSQL"
+    ]
+  }
+}

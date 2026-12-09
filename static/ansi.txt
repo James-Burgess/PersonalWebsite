@@ -1,0 +1,72 @@
+
+[1mJames Burgess (Jimmy)[0m  [2m·  Cape Town, South Africa[0m
+[36mSoftware Craftsman[0m [2m· shipping since 2013[0m
+[2m────────────────────────────────────────────────────────────────────────[0m
+Software craftsman shipping production systems since 2013 — passionate
+about conservation technology, machine learning, and computer vision.
+
+I build end-to-end across computer vision and ML pipelines,
+offline-first mobile apps, regulated backends, and cloud infrastructure.
+Most of my career has been spent taking messy, high-stakes systems from
+discovery to quiet, reliable production.
+
+Conservation technology is my passion. Alongside Head of Engineering
+work at Crossroads Health and running Cloud Intelligence, my free time
+is dedicated to The Field Company — building open wildlife
+re-identification models, permissive datasets, and offline-first field
+tools — and contributing as a maintainer on the Ingwe Research Program
+leopard tracking app.
+
+[1m[33mVENTURES[0m
+  [32m●[0m [1m]8;;https://thefieldco.com\The Field Company]8;;\[0m [2m(Founder)[0m
+    Conservation technology built for the field, not just a demo —
+    offline-first mobile data collection (Field Log), open wildlife
+    computer vision & individual re-identification, permissive datasets,
+    and bioinformatics tooling.
+  [32m●[0m [1m]8;;https://ingweresearchprogram.org\Ingwe Research Program]8;;\[0m [2m(Contributor & Maintainer)[0m
+    Citizen-science and conservation mobile app tracking and identifying
+    individual leopards across South Africa (Greater Kruger /
+    Hoedspruit). Maintaining the live .NET MAUI / ASP.NET Core / AI
+    coat-pattern-matching stack and architecting the Django + Flutter +
+    Terraform rewrite.
+  [32m●[0m [1m]8;;https://CloudIntelligence.africa\Cloud Intelligence]8;;\[0m [2m(Founder / Principal)[0m
+    Software consultancy shipping clean production systems across
+    healthcare (Right Refund, Crossfire, offline PatientIntake), cloud
+    data engineering, and private/local AI.
+
+[1m[33mEXPERIENCE[0m
+  [1mHead of Engineering[0m — Crossroads Health [2m(2020 — Present)[0m
+    HIPAA-regulated US medical finance for hospitals and health systems.
+    Architected and shipped 4 greenfield platforms from discovery to
+    profitable production while leading a team of 6: Right Refund
+    (digital medical-overpayment disbursement replacing paper checks
+    with instant virtual/debit payouts), Crossfire (credit-balance
+    resolution platform + multi-schema MSSQL-to-PostgreSQL ETL and task
+    orchestration), and the Provider Portal (embedded Metabase
+    analytics).
+  [1mSoftware Craftsman[0m — 2013–2020 Track Record [2m(2013 — 2020)[0m
+    Built event-driven IFRS9 financial risk engines (CQRS), a Go-based
+    MQTT ingestion pipeline handling 30,000 concurrent streams, a
+    3PB/day AWS-to-GCP data pipeline migration under deadline, and
+    PCI-conscious verification platforms. Taught A-Level Computer
+    Science at Hout Bay Academy.
+
+[1m[33mSELECTED WORK[0m
+  [36m]8;;https://thefieldco.com\Open Wildlife Re-ID &…]8;;\[0m [2m[ml / cv       ][0m ]8;;https://thefieldco.com\thefieldco.com]8;;\
+  [36m]8;;https://huggingface.co/james-burgess\MiewID ONNX / PyTorch…]8;;\[0m [2m[ml / hf       ][0m ]8;;https://huggingface.co/james-burgess\huggingface.co/james-burgess]8;;\
+  [36m]8;;https://github.com/The-Field-Company/fieldlog-mobile\Field Log             ]8;;\[0m [2m[conservation  ][0m ]8;;https://github.com/The-Field-Company/fieldlog-mobile\github.com/The-Field-Company/field]8;;\
+  [36m]8;;https://github.com/The-Field-Company/biox\biox                  ]8;;\[0m [2m[bioinformatics][0m ]8;;https://github.com/The-Field-Company/biox\github.com/The-Field-Company/biox]8;;\
+  [36m]8;;https://github.com/James-Burgess/benchmark\benchmark & agent har…]8;;\[0m [2m[ai / tooling  ][0m ]8;;https://github.com/James-Burgess/benchmark\github.com/James-Burgess/benchmark]8;;\
+  [36m]8;;https://CloudIntelligence.africa\data-migration        ]8;;\[0m [2m[data          ][0m ]8;;https://CloudIntelligence.africa\CloudIntelligence.africa]8;;\
+  [36m]8;;https://jimmyb.co.za/dev-games/\dev-games             ]8;;\[0m [2m[games         ][0m ]8;;https://jimmyb.co.za/dev-games/\jimmyb.co.za/dev-games/]8;;\
+  [36m]8;;https://github.com/James-Burgess/whereami\whereami              ]8;;\[0m [2m[iot           ][0m ]8;;https://github.com/James-Burgess/whereami\github.com/James-Burgess/whereami]8;;\
+  [36m]8;;https://github.com/James-Burgess/Mountain\Mountain              ]8;;\[0m [2m[ui            ][0m ]8;;https://github.com/James-Burgess/Mountain\github.com/James-Burgess/Mountain]8;;\
+  [36m]8;;https://github.com/James-Burgess/runt\runt                  ]8;;\[0m [2m[tooling       ][0m ]8;;https://github.com/James-Burgess/runt\github.com/James-Burgess/runt]8;;\
+  [36m]8;;https://jimmyb.co.za/robots/\robots                ]8;;\[0m [2m[edge          ][0m ]8;;https://jimmyb.co.za/robots/\jimmyb.co.za/robots/]8;;\
+
+[1m[33mCONTACT[0m
+  ]8;;mailto:hello@jimmyb.co.za\hello@jimmyb.co.za]8;;\  [2m·[0m  +27 65 244 2069
+  ]8;;https://github.com/James-Burgess\github.com/James-Burgess]8;;\  [2m·[0m  ]8;;https://huggingface.co/james-burgess\huggingface.co/james-burgess]8;;\
+[2m────────────────────────────────────────────────────────────────────────[0m
+[2mTry: curl -s https://jimmyb.co.za | sh   (or bash, python3, node)[0m
+[2m     curl -sH "Accept: application/json" https://jimmyb.co.za | jq .[0m

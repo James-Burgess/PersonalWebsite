@@ -1,0 +1,48 @@
+# James Burgess (Jimmy) — Software Craftsman
+
+## Summary
+
+James Burgess (Jimmy) is a software craftsman based in Cape Town, South Africa, shipping production systems since 2013. Conservation technology, machine learning, and computer vision are his passion: he founded The Field Company (Field Log, Open Wildlife Re-ID, open-wild, biox) and contributes as a maintainer to the Ingwe Research Program leopard conservation app, alongside Head of Engineering work at Crossroads Health (Right Refund, Crossfire) via Cloud Intelligence.
+
+## Ventures
+
+- The Field Company (https://thefieldco.com) — Conservation technology built for the field, not just a demo — offline-first mobile data collection (Field Log), open wildlife computer vision & individual re-identification, permissive datasets, and bioinformatics tooling.
+- Ingwe Research Program (https://ingweresearchprogram.org) — Citizen-science and conservation mobile app tracking and identifying individual leopards across South Africa (Greater Kruger / Hoedspruit). Maintaining the live .NET MAUI / ASP.NET Core / AI coat-pattern-matching stack and architecting the Django + Flutter + Terraform rewrite.
+- Cloud Intelligence (https://CloudIntelligence.africa) — Software consultancy shipping clean production systems across healthcare (Right Refund, Crossfire, offline PatientIntake), cloud data engineering, and private/local AI.
+
+## Experience
+
+### Head of Engineering — Crossroads Health (2020 — Present)
+HIPAA-regulated US medical finance for hospitals and health systems. Architected and shipped 4 greenfield platforms from discovery to profitable production while leading a team of 6: Right Refund (digital medical-overpayment disbursement replacing paper checks with instant virtual/debit payouts), Crossfire (credit-balance resolution platform + multi-schema MSSQL-to-PostgreSQL ETL and task orchestration), and the Provider Portal (embedded Metabase analytics).
+
+### Software Craftsman — Prodigy Finance, Analytix Engine, S.A. Taxi, DotModus, Google, Booking.com, Skimlinks, Hout Bay Academy, MTN, Dentsu Aegis (2013 — 2020)
+Built event-driven IFRS9 financial risk engines (CQRS), a Go-based MQTT ingestion pipeline handling 30,000 concurrent streams, a 3PB/day AWS-to-GCP data pipeline migration under deadline, and PCI-conscious verification platforms. Taught A-Level Computer Science at Hout Bay Academy.
+
+## Technical Stack
+
+- ML & Vision: PyTorch, ONNX, FAISS (HNSW/IVF-PQ), EfficientNetV2, Hessian-Affine SIFT / LNBNN / RANSAC, Gradio, Hugging Face
+- Languages & Mobile: Python, Go, TypeScript, Dart / Flutter (PowerSync, F-Droid reproducible builds), C# / .NET MAUI, SQL
+- Systems & Infra: HIPAA/POPIA-compliant backends (Django, FastAPI), event-driven CQRS, high-throughput MQTT, Cloudflare Workers, AWS, GCP, Azure, Terraform, Docker, Kubernetes, PostgreSQL
+
+## Selected Work
+
+- Open Wildlife Re-ID & open-wild (https://thefieldco.com) — End-to-end computer vision stack for individual animal identification: detection, segmentation masking, embedding model training, ONNX 440px exports, FAISS HNSW/IVF-PQ gallery search, classical Hessian-Affine SIFT + LNBNN + RANSAC pattern matching, a Vue 3 human-in-the-loop verification UI, and a curated CLI over permissive multi-species wildlife datasets.
+- MiewID ONNX / PyTorch Spaces (https://huggingface.co/james-burgess) — Public MIT-licensed Gradio Spaces on Hugging Face extracting 2152-dim wildlife re-ID embeddings (EfficientNetV2-M) and benchmarking side-by-side ONNX vs. PyTorch runtime parity (per-dimension diff histograms, cosine similarity, and latency).
+- Field Log (https://github.com/The-Field-Company/fieldlog-mobile) — Offline-first Flutter + PowerSync mobile app for scientific field data collection, paired with a Django ingestion API and admin dashboard. Ships reproducible per-ABI Android APKs built inside F-Droid's build server image alongside Play Store bundles.
+- biox (https://github.com/The-Field-Company/biox) — MIT-licensed Python CLI that reconciles mismatched biological identifiers across FASTA, Newick, and CSV files in layers (exact, normalized, fuzzy, NCBI taxids/assemblies, and GBIF backbone) before pipelines silently break.
+- benchmark & agent harnesses (https://github.com/James-Burgess/benchmark) — Public CI-gated AI harness benchmark suite (100-point rubric, live mock-Ollama smoke gate, file+line audit JSON) alongside deterministic fresh-context specialist harness work (yaah in Go, AgentFlow) — scoring 89.4/100 with 78/78 tests passing.
+- data-migration (https://CloudIntelligence.africa) — Unified fourteen disparate MSSQL schemas into one PostgreSQL pipeline (Python, SQLAlchemy, Alembic, pandas) live in production. Cut a week-long ETL run down to one minute; untouched for years.
+- dev-games (https://jimmyb.co.za/dev-games/) — Seven games and tools built for developers — password-cracking servers, competitive code benchmarking, Twitch bots, buzzword bingo, and office foosball scoring.
+- whereami (https://github.com/James-Burgess/whereami) — Live satellite tracker via SPOT beacon with HTML5 map rendering, built to track remote fieldwork across the world.
+- Mountain (https://github.com/James-Burgess/Mountain) — Minimal JavaScript UI framework exploring lightweight reactivity and zero-bloat DOM updates.
+- runt (https://github.com/James-Burgess/runt) — Small, fast developer utility and runtime experiment built for stripping away unnecessary tooling overhead.
+- robots (https://jimmyb.co.za/robots/) — User-Agent-aware endpoint serving plain-text structured notes to crawlers and LLMs while keeping humans out.
+
+## Contact
+
+- Website: https://jimmyb.co.za
+- Email: hello@jimmyb.co.za
+- Phone: +27 65 244 2069
+- GitHub: https://github.com/James-Burgess
+- Hugging Face: https://huggingface.co/james-burgess
+- Location: Cape Town, South Africa
