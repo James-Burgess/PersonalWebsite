@@ -16,7 +16,3 @@ Here are some things I've built. More on [GitHub](https://github.com/James-Burge
 >
 > Live satellite tracker via SPOT beacon with HTML5 map rendering. Built to track me across the world doing remote fieldwork. The internet made the hardware obsolete but the code still works.
 
-> [Wildbook](https://github.com/James-Burgess/Wildbook) & [wildbook-ia](https://github.com/James-Burgess/wildbook-ia) · contributing
->
-> Contributing to the Devops for wildbook. Infrastructure automation, data pipeline support. Computer vision for endangered species tracking.
-
