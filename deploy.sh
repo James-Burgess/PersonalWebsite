@@ -19,17 +19,23 @@ if [ -f "v2/Dockerfile.build" ]; then
     docker run --rm -v "$PWD/v2:/mnt" v2-build sh -c "npm run build && cp -r /app/dist /mnt/"
 fi
 
-# Build v5 with Bun
+# Build v5 with Bun (archived as version5)
 if [ -f "v5/package.json" ]; then
     echo "Building v5 with Bun..."
     (cd v5 && bun install && bun run build)
 fi
 
-# Sync v5 dist -> static root (protect archive/ from deletion)
-rsync -av --delete --exclude=archive/ "v5/dist/" "static/"
+# Build v6 with Bun (live site)
+if [ -f "v6/package.json" ]; then
+    echo "Building v6 with Bun..."
+    (cd v6 && bun install && bun run build)
+fi
+
+# Sync v6 dist -> static root (protect archive/ from deletion)
+rsync -av --delete --exclude=archive/ "v6/dist/" "static/"
 
 # Clean and recreate archive dirs inside static/
-for v in 1 2 3 4; do
+for v in 1 2 3 4 5; do
     rm -rf "static/archive/version${v}"
     mkdir -p "static/archive/version${v}"
 done
@@ -50,7 +56,10 @@ rsync -av --delete "v3/dist/" "static/archive/version3/"
 # Sync v4 dist -> /archive/version4 (already relative paths)
 rsync -av --delete "v4/dist/" "static/archive/version4/"
 
-# v5 synced to root above
+# Sync v5 dist -> /archive/version5 (already relative paths)
+rsync -av --delete "v5/dist/" "static/archive/version5/"
+
+# v6 synced to root above
 
 echo "Done."
 echo ""
@@ -60,3 +69,4 @@ echo "  /archive/version1/  -> static/archive/version1/       (v1)"
 echo "  /archive/version2/  -> static/archive/version2/       (v2)"
 echo "  /archive/version3/  -> static/archive/version3/       (v3)"
 echo "  /archive/version4/  -> static/archive/version4/       (v4)"
+echo "  /archive/version5/  -> static/archive/version5/       (v5)"
