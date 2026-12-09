@@ -1,19 +1,16 @@
 {
   "name": "v6",
-  "type": "module",
   "version": "6.0.0",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
+    "postbuild": "node scripts/postbuild.mjs",
+    "verify": "bash scripts/verify.sh",
     "preview": "astro preview"
   },
   "dependencies": {
-    "astro": "^5.7.10",
-    "gray-matter": "^4.0.3",
-    "gsap": "^3.12.5",
-    "js-yaml": "^4.1.1",
-    "marked": "^18.0.3"
+    "astro": "^5.7.10"
   },
   "devDependencies": {
     "typescript": "^5.8.3"

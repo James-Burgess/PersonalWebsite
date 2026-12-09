@@ -1,32 +1,118 @@
 import { allCvs } from "../../cv/cv-index.js";
 import { renderCV, renderPasswordForm } from "../../cv/template.js";
 import { renderContactForm } from "./contact-form.js";
-import humanHtml from "./human-html.js";
-import robotText from "./robot-text.js";
+
+const BOT_PATTERN =
+	/bot|crawler|spider|scraper|ai|gpt|llm|claude|gemini|copilot|perplexity|anthropic|openai|googlebot|bingbot|duckduckbot|baiduspider/i;
+
+const CLI_UA_PATTERN = /\b(curl|wget|httpie|fetch)\b/i;
+
+const BASE_HEADERS = {
+	"X-Frameworks": "0",
+	"X-Try": "curl -s https://jimmyb.co.za",
+	"X-License": "WTFPL",
+	"X-Content-Type-Options": "nosniff",
+	"Referrer-Policy": "no-referrer",
+};
 
 function findCvByPassword(password) {
 	return allCvs.find((cv) => cv.password === password) || null;
 }
 
+function negotiateRootTarget(url, request) {
+	const format = (url.searchParams.get("format") || "").toLowerCase();
+	const accept = (request.headers.get("Accept") || "").toLowerCase();
+	const userAgent = request.headers.get("User-Agent") || "";
+
+	if (format === "json") {
+		return { assetPath: "/resume.json", contentType: "application/json; charset=utf-8" };
+	}
+	if (format === "md") {
+		return { assetPath: "/resume.md", contentType: "text/markdown; charset=utf-8" };
+	}
+	if (format === "py") {
+		return { assetPath: "/poly/", contentType: "text/x-python; charset=utf-8" };
+	}
+	if (format === "txt") {
+		return { assetPath: "/ansi.txt", contentType: "text/plain; charset=utf-8" };
+	}
+	if (format === "html") {
+		return { assetPath: "/", contentType: "text/html; charset=utf-8" };
+	}
+
+	if (accept.includes("application/json")) {
+		return { assetPath: "/resume.json", contentType: "application/json; charset=utf-8" };
+	}
+	if (accept.includes("text/markdown")) {
+		return { assetPath: "/resume.md", contentType: "text/markdown; charset=utf-8" };
+	}
+	if (accept.includes("text/x-python")) {
+		return { assetPath: "/poly/", contentType: "text/x-python; charset=utf-8" };
+	}
+	if (accept.includes("text/plain") || CLI_UA_PATTERN.test(userAgent)) {
+		return { assetPath: "/ansi.txt", contentType: "text/plain; charset=utf-8" };
+	}
+
+	return { assetPath: "/", contentType: "text/html; charset=utf-8" };
+}
+
+async function serveAsset(env, request, assetPath, contentType, extraHeaders = {}) {
+	if (!env.ASSETS) {
+		return new Response("Not found", { status: 404 });
+	}
+	const assetUrl = new URL(assetPath, request.url);
+	const assetReq = new Request(assetUrl.toString(), {
+		method: request.method === "HEAD" ? "HEAD" : "GET",
+	});
+	const res = await env.ASSETS.fetch(assetReq);
+	const headers = new Headers(res.headers);
+	if (contentType) {
+		headers.set("Content-Type", contentType);
+	}
+	for (const [k, v] of Object.entries(BASE_HEADERS)) {
+		headers.set(k, v);
+	}
+	for (const [k, v] of Object.entries(extraHeaders)) {
+		headers.set(k, v);
+	}
+	return new Response(res.body, {
+		status: res.status,
+		statusText: res.statusText,
+		headers,
+	});
+}
+
 export default {
 	async fetch(request, env, ctx) {
 		const url = new URL(request.url);
+		const isReadMethod = request.method === "GET" || request.method === "HEAD";
 
-		if (url.pathname === "/robots") {
+		if (isReadMethod && url.pathname === "/") {
+			const { assetPath, contentType } = negotiateRootTarget(url, request);
+			return serveAsset(env, request, assetPath, contentType, {
+				Vary: "Accept, User-Agent",
+			});
+		}
+
+		if (isReadMethod && (url.pathname === "/poly" || url.pathname === "/poly/")) {
+			return serveAsset(env, request, "/poly/", "text/html; charset=utf-8", {
+				Vary: "Accept, User-Agent",
+			});
+		}
+
+		if (isReadMethod && (url.pathname === "/robots" || url.pathname === "/robots/")) {
 			const userAgent = request.headers.get("User-Agent") || "";
-			const botPattern =
-				/bot|crawler|spider|scraper|ai|gpt|llm|claude|gemini|copilot|perplexity|anthropic|openai|googlebot|bingbot|duckduckbot|baiduspider/i;
-			const isBot = botPattern.test(userAgent);
+			const isBot = BOT_PATTERN.test(userAgent);
 			const hasQueryParams = url.searchParams.toString().length > 0;
 
 			if (isBot || hasQueryParams) {
-				return new Response(robotText, {
-					headers: { "Content-Type": "text/plain; charset=utf-8" },
+				return serveAsset(env, request, "/robots-ai.txt", "text/plain; charset=utf-8", {
+					Vary: "User-Agent",
 				});
 			}
 
-			return new Response(humanHtml, {
-				headers: { "Content-Type": "text/html; charset=utf-8" },
+			return serveAsset(env, request, "/robots/", "text/html; charset=utf-8", {
+				Vary: "User-Agent",
 			});
 		}
 
@@ -118,7 +204,16 @@ export default {
 		}
 
 		if (env.ASSETS) {
-			return env.ASSETS.fetch(request);
+			const res = await env.ASSETS.fetch(request);
+			const headers = new Headers(res.headers);
+			for (const [k, v] of Object.entries(BASE_HEADERS)) {
+				headers.set(k, v);
+			}
+			return new Response(res.body, {
+				status: res.status,
+				statusText: res.statusText,
+				headers,
+			});
 		}
 
 		return new Response("Not found", { status: 404 });

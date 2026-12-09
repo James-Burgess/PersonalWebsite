@@ -1,53 +1,89 @@
 ---
-import Layout from '../layouts/Layout.astro'
-import { readFileSync, readdirSync } from 'node:fs'
-import { join } from 'node:path'
-import matter from 'gray-matter'
-import { marked } from 'marked'
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
 
-const postProcess = (html) => {
-  return html.replace(
-    /<p>((?:<code>[^\u003c]+<\/code>[\s]*)+)<\/p>/g,
-    (_match, codes) => {
-      const tags = codes.match(/<code>([^\u003c]+)<\/code>/g) || []
-      const tagSpans = tags.map((t) => {
-        const text = t.replace(/<\/?code>/g, '')
-        return `<span class="tech-tag">${text}</span>`
-      }).join('')
-      return `<div class="tech-tags">${tagSpans}</div>`
-    }
-  )
-}
-
-const sectionsDir = join(process.cwd(), 'src', 'sections')
-const files = readdirSync(sectionsDir)
-  .filter(f => f.endsWith('.md'))
-  .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
-
-const sections = files.map(filename => {
-  const raw = readFileSync(join(sectionsDir, filename), 'utf-8')
-  const parsed = matter(raw)
-  const id = filename.replace(/\.md$/, '').replace(/^\d+-/, '')
-  const html = marked.parse(parsed.content, { headerIds: false, mangle: false })
-  return {
-    id,
-    html: postProcess(html),
-  }
-})
+const { identity, tldr, ventures, experience, work, offScreen, contact } = site;
 ---
-<Layout title="James Burgess">
+<Base title={`${identity.name} — ${identity.title}`}>
+  <header>
+    <h1>{identity.name} ({identity.nickname})</h1>
+    <p class="meta">
+      {identity.title} · Shipping since {identity.since} · {identity.location}
+    </p>
+  </header>
 
-  {sections.map((section, i) => (
-    <>
-      {i > 0 && <hr />}
-      <section id={section.id} data-reveal>
-        <h2>{section.id}</h2>
-        <Fragment set:html={section.html} />
-      </section>
-    </>
-  ))}
+  <main>
+    <section id="tldr">
+      <p><strong>{tldr.headline}</strong></p>
+      {tldr.paragraphs.map((para) => <p>{para}</p>)}
+    </section>
 
-  <footer class="site-footer" data-reveal>
-    <p><a href="https://www.wtfpl.net/">wtfpl</a> - Jimmy B ❤️</p>
+    <section id="ventures">
+      <h2>Ventures</h2>
+      <ul>
+        {ventures.map((v) => (
+          <li>
+            <a href={v.url}><strong>{v.name}</strong></a> ({v.role}) — {v.description}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      {experience.map((job) => (
+        <article>
+          <h3>
+            {job.role}, {job.company}
+            {job.via && (
+              <>
+                {' '}<small>(via <a href={job.viaUrl}>{job.via}</a>)</small>
+              </>
+            )}
+          </h3>
+          <p class="meta">{job.period}</p>
+          <p>{job.summary}</p>
+        </article>
+      ))}
+    </section>
+
+    <section id="work">
+      <h2>Selected Work</h2>
+      <dl>
+        {work.map((item) => (
+          <>
+            <dt>
+              <a href={item.url}>{item.name}</a> <small>[{item.tag}]</small>
+            </dt>
+            <dd>{item.description}</dd>
+          </>
+        ))}
+      </dl>
+    </section>
+
+    <section id="off-screen">
+      <h2>Off-Screen</h2>
+      <p>{offScreen}</p>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>
+        <a href={`mailto:${contact.email}`}>{contact.email}</a> ·
+        <a href={`tel:${contact.phone.replace(/\s+/g, '')}`}>{contact.phone}</a> ·
+        <a href={contact.github}>{contact.githubHandle}</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      <a href="/poly">[polyglot]</a> ·
+      <a href="/?format=json">[json]</a> ·
+      <a href="/?format=md">[md]</a> ·
+      <a href="/?format=txt">[txt]</a> ·
+      <a href="/archive/version5/">[archive]</a> ·
+      <a href={identity.licenseUrl}>{identity.license}</a>
+    </p>
   </footer>
-</Layout>
+</Base>

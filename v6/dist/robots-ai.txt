@@ -1,0 +1,42 @@
+# James Burgess (Jimmy) — Senior Software Engineer
+
+## Summary
+
+James Burgess (Jimmy) is a senior software engineer based in Cape Town, South Africa, shipping production systems since 2013. He serves as Head of Engineering at Crossroads Health (via Cloud Intelligence) and dedicates his free time to The Field Company, building offline-first conservation fieldwork technology.
+
+## Ventures
+
+- The Field Company (https://thefieldcompany.com) — Offline-first conservation fieldwork technology — software built to work on boats and in remote reserves where there is no signal, not just in a demo.
+- Cloud Intelligence (https://CloudIntelligence.africa) — Software engineering consultancy shipping clean, maintainable production systems for regulated and data-heavy teams.
+
+## Experience
+
+### Head of Engineering — Crossroads Health (2020 — Present)
+Regulated medical finance (HIPAA). Architected and shipped 4 greenfield platforms from discovery to profitable production. Built and led a cross-functional team of 6 engineers, designers, and QA with full audit trails and zero-downtime CI/CD.
+
+### Software Craftsman — Prodigy Finance, Analytix Engine, S.A. Taxi, DotModus, Google, Booking.com, Skimlinks, Hout Bay Academy, MTN, Dentsu Aegis (2013 — 2020)
+Built event-driven IFRS9 financial risk engines (CQRS), a Go-based MQTT ingestion pipeline handling 30,000 concurrent streams, a 3PB/day AWS-to-GCP data pipeline migration under deadline, and PCI-conscious verification platforms. Taught A-Level Computer Science at Hout Bay Academy.
+
+## Technical Stack
+
+- Languages: TypeScript, JavaScript, Python, Go, Ruby, SQL
+- Systems: Offline-first web (IndexedDB), HIPAA/PCI-compliant backends, event-driven CQRS, high-throughput MQTT, cloud data pipelines
+- Infrastructure: Cloudflare Workers, AWS, GCP, Azure, Terraform, Docker, Kubernetes, PostgreSQL, MSSQL, Redis
+
+## Selected Work
+
+- Field Log (https://thefieldco.com/field-log) — Offline-first research logger for conservation fieldwork. IndexedDB, camera integration, and GPS tagging — runs for weeks without a network and syncs when one appears.
+- data-migration (https://CloudIntelligence.africa) — Unified fourteen disparate MSSQL schemas into one PostgreSQL pipeline (Python, SQLAlchemy, Alembic, pandas) live in production. Cut a week-long ETL run down to one minute; untouched for years.
+- dev-games (https://jimmyb.co.za/dev-games/) — Seven games and tools built for developers — password-cracking servers, competitive code benchmarking, Twitch bots, buzzword bingo, and office foosball scoring.
+- whereami (https://github.com/James-Burgess/whereami) — Live satellite tracker via SPOT beacon with HTML5 map rendering, built to track remote fieldwork across the world.
+- Mountain (https://github.com/James-Burgess/Mountain) — Minimal JavaScript UI framework exploring lightweight reactivity and zero-bloat DOM updates.
+- runt (https://github.com/James-Burgess/runt) — Small, fast developer utility and runtime experiment built for stripping away unnecessary tooling overhead.
+- robots (https://jimmyb.co.za/robots/) — User-Agent-aware endpoint serving plain-text structured notes to crawlers and LLMs while keeping humans out.
+
+## Contact
+
+- Website: https://jimmyb.co.za
+- Email: hello@jimmyb.co.za
+- Phone: +27 65 244 2069
+- GitHub: https://github.com/James-Burgess
+- Location: Cape Town, South Africa

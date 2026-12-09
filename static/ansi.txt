@@ -1,0 +1,50 @@
+
+[1mJames Burgess (Jimmy)[0m  [2m·  Cape Town, South Africa[0m
+[36mSenior Software Engineer[0m [2m· shipping since 2013[0m
+[2m────────────────────────────────────────────────────────────────────────[0m
+Senior software engineer shipping production systems since 2013.
+
+I build across the stack: frontend, backend, firmware, data pipelines,
+and cloud infrastructure. Most of my career has been spent taking messy
+or regulated systems from discovery to quiet, profitable production.
+
+Outside of consulting and Head of Engineering work at Crossroads Health,
+my free time is dedicated to The Field Company — building offline-first
+technology for conservation fieldwork.
+
+[1m[33mVENTURES[0m
+  [32m●[0m [1m]8;;https://thefieldcompany.com\The Field Company]8;;\[0m [2m(Founder)[0m
+    Offline-first conservation fieldwork technology — software built to
+    work on boats and in remote reserves where there is no signal, not
+    just in a demo.
+  [32m●[0m [1m]8;;https://CloudIntelligence.africa\Cloud Intelligence]8;;\[0m [2m(Principal / Consultancy)[0m
+    Software engineering consultancy shipping clean, maintainable
+    production systems for regulated and data-heavy teams.
+
+[1m[33mEXPERIENCE[0m
+  [1mHead of Engineering[0m — Crossroads Health [2m(2020 — Present)[0m
+    Regulated medical finance (HIPAA). Architected and shipped 4
+    greenfield platforms from discovery to profitable production. Built
+    and led a cross-functional team of 6 engineers, designers, and QA
+    with full audit trails and zero-downtime CI/CD.
+  [1mSoftware Craftsman[0m — 2013–2020 Track Record [2m(2013 — 2020)[0m
+    Built event-driven IFRS9 financial risk engines (CQRS), a Go-based
+    MQTT ingestion pipeline handling 30,000 concurrent streams, a
+    3PB/day AWS-to-GCP data pipeline migration under deadline, and
+    PCI-conscious verification platforms. Taught A-Level Computer
+    Science at Hout Bay Academy.
+
+[1m[33mSELECTED WORK[0m
+  [36m]8;;https://thefieldco.com/field-log\Field Log      ]8;;\[0m [2m[conservation][0m ]8;;https://thefieldco.com/field-log\thefieldco.com/field-log]8;;\
+  [36m]8;;https://CloudIntelligence.africa\data-migration ]8;;\[0m [2m[data        ][0m ]8;;https://CloudIntelligence.africa\CloudIntelligence.africa]8;;\
+  [36m]8;;https://jimmyb.co.za/dev-games/\dev-games      ]8;;\[0m [2m[games       ][0m ]8;;https://jimmyb.co.za/dev-games/\jimmyb.co.za/dev-games/]8;;\
+  [36m]8;;https://github.com/James-Burgess/whereami\whereami       ]8;;\[0m [2m[iot         ][0m ]8;;https://github.com/James-Burgess/whereami\github.com/James-Burgess/whereami]8;;\
+  [36m]8;;https://github.com/James-Burgess/Mountain\Mountain       ]8;;\[0m [2m[ui          ][0m ]8;;https://github.com/James-Burgess/Mountain\github.com/James-Burgess/Mountain]8;;\
+  [36m]8;;https://github.com/James-Burgess/runt\runt           ]8;;\[0m [2m[tooling     ][0m ]8;;https://github.com/James-Burgess/runt\github.com/James-Burgess/runt]8;;\
+  [36m]8;;https://jimmyb.co.za/robots/\robots         ]8;;\[0m [2m[edge        ][0m ]8;;https://jimmyb.co.za/robots/\jimmyb.co.za/robots/]8;;\
+
+[1m[33mCONTACT[0m
+  ]8;;mailto:hello@jimmyb.co.za\hello@jimmyb.co.za]8;;\  [2m·[0m  +27 65 244 2069  [2m·[0m  ]8;;https://github.com/James-Burgess\github.com/James-Burgess]8;;\
+[2m────────────────────────────────────────────────────────────────────────[0m
+[2mTry: curl -sH "Accept: application/json" https://jimmyb.co.za | jq .[0m
+[2m     curl -s https://jimmyb.co.za/poly | sh   (or python3, or node)[0m

@@ -1,0 +1,151 @@
+{
+  "identity": {
+    "name": "James Burgess",
+    "nickname": "Jimmy",
+    "title": "Senior Software Engineer",
+    "since": 2013,
+    "location": "Cape Town, South Africa",
+    "url": "https://jimmyb.co.za",
+    "license": "WTFPL",
+    "licenseUrl": "https://www.wtfpl.net/"
+  },
+  "tldr": {
+    "headline": "Senior software engineer shipping production systems since 2013.",
+    "paragraphs": [
+      "I build across the stack: frontend, backend, firmware, data pipelines, and cloud infrastructure. Most of my career has been spent taking messy or regulated systems from discovery to quiet, profitable production.",
+      "Outside of consulting and Head of Engineering work at Crossroads Health, my free time is dedicated to The Field Company — building offline-first technology for conservation fieldwork."
+    ]
+  },
+  "ventures": [
+    {
+      "name": "The Field Company",
+      "url": "https://thefieldcompany.com",
+      "role": "Founder",
+      "description": "Offline-first conservation fieldwork technology — software built to work on boats and in remote reserves where there is no signal, not just in a demo."
+    },
+    {
+      "name": "Cloud Intelligence",
+      "url": "https://CloudIntelligence.africa",
+      "role": "Principal / Consultancy",
+      "description": "Software engineering consultancy shipping clean, maintainable production systems for regulated and data-heavy teams."
+    }
+  ],
+  "experience": [
+    {
+      "role": "Head of Engineering",
+      "company": "Crossroads Health",
+      "via": "Cloud Intelligence",
+      "viaUrl": "https://CloudIntelligence.africa",
+      "period": "2020 — Present",
+      "summary": "Regulated medical finance (HIPAA). Architected and shipped 4 greenfield platforms from discovery to profitable production. Built and led a cross-functional team of 6 engineers, designers, and QA with full audit trails and zero-downtime CI/CD."
+    },
+    {
+      "role": "Software Craftsman",
+      "company": "Prodigy Finance, Analytix Engine, S.A. Taxi, DotModus, Google, Booking.com, Skimlinks, Hout Bay Academy, MTN, Dentsu Aegis",
+      "period": "2013 — 2020",
+      "summary": "Built event-driven IFRS9 financial risk engines (CQRS), a Go-based MQTT ingestion pipeline handling 30,000 concurrent streams, a 3PB/day AWS-to-GCP data pipeline migration under deadline, and PCI-conscious verification platforms. Taught A-Level Computer Science at Hout Bay Academy."
+    }
+  ],
+  "work": [
+    {
+      "name": "Field Log",
+      "url": "https://thefieldco.com/field-log",
+      "tag": "conservation",
+      "description": "Offline-first research logger for conservation fieldwork. IndexedDB, camera integration, and GPS tagging — runs for weeks without a network and syncs when one appears."
+    },
+    {
+      "name": "data-migration",
+      "url": "https://CloudIntelligence.africa",
+      "tag": "data",
+      "description": "Unified fourteen disparate MSSQL schemas into one PostgreSQL pipeline (Python, SQLAlchemy, Alembic, pandas) live in production. Cut a week-long ETL run down to one minute; untouched for years."
+    },
+    {
+      "name": "dev-games",
+      "url": "https://jimmyb.co.za/dev-games/",
+      "tag": "games",
+      "description": "Seven games and tools built for developers — password-cracking servers, competitive code benchmarking, Twitch bots, buzzword bingo, and office foosball scoring."
+    },
+    {
+      "name": "whereami",
+      "url": "https://github.com/James-Burgess/whereami",
+      "tag": "iot",
+      "description": "Live satellite tracker via SPOT beacon with HTML5 map rendering, built to track remote fieldwork across the world."
+    },
+    {
+      "name": "Mountain",
+      "url": "https://github.com/James-Burgess/Mountain",
+      "tag": "ui",
+      "description": "Minimal JavaScript UI framework exploring lightweight reactivity and zero-bloat DOM updates."
+    },
+    {
+      "name": "runt",
+      "url": "https://github.com/James-Burgess/runt",
+      "tag": "tooling",
+      "description": "Small, fast developer utility and runtime experiment built for stripping away unnecessary tooling overhead."
+    },
+    {
+      "name": "robots",
+      "url": "https://jimmyb.co.za/robots/",
+      "tag": "edge",
+      "description": "User-Agent-aware endpoint serving plain-text structured notes to crawlers and LLMs while keeping humans out."
+    }
+  ],
+  "devGames": [
+    {
+      "name": "guessor",
+      "lang": "Python / Erlang",
+      "url": "https://github.com/James-Burgess/guessor",
+      "demo": null,
+      "description": "Password-cracking game built for a PyCon talk. Devs compete to brute-force the password while the server architecture evolves underneath them — from a single Bottle server through multiple frameworks and languages, ending at Erlang OTP."
+    },
+    {
+      "name": "binarycodesearchclash",
+      "lang": "Python",
+      "url": "https://github.com/James-Burgess/binarycodesearchclash",
+      "demo": null,
+      "description": "Code Clash with a new mode: players solve a programming challenge within 15 minutes, solutions are benchmarked in Docker-isolated runners, and the fastest mean runtime wins."
+    },
+    {
+      "name": "crack-me",
+      "lang": "Python",
+      "url": "https://github.com/James-Burgess/crack-me",
+      "demo": null,
+      "description": "Password-cracking challenge built for dev friends and Twitch streams. Deployed on Kubernetes with Bottle, MongoDB, and Redis. Least guesses wins."
+    },
+    {
+      "name": "BetterCOC",
+      "lang": "Python",
+      "url": "https://github.com/James-Burgess/BetterCOC",
+      "demo": null,
+      "description": "General-purpose Twitch bot for Clash of Code streamers. Manages game sessions and greets players via Docker Compose."
+    },
+    {
+      "name": "round-robin",
+      "lang": "Python",
+      "url": "https://github.com/James-Burgess/round-robin",
+      "demo": null,
+      "description": "Live tournament scoring for office foosball. Add teams, input results, and see standings update in real time."
+    },
+    {
+      "name": "Backgammon",
+      "lang": "Vue",
+      "url": "https://github.com/James-Burgess/Backgammon",
+      "demo": null,
+      "description": "Online backgammon weekend project built with Vue 3 and Vite."
+    },
+    {
+      "name": "ai-buzzword-bingo",
+      "lang": "HTML",
+      "url": "https://github.com/James-Burgess/ai-buzzword-bingo",
+      "demo": null,
+      "description": "Single-file HTML buzzword bingo built as a joke for an AI conference. Click tiles as you hear the buzzwords; supports light and dark themes."
+    }
+  ],
+  "offScreen": "When I'm not writing code, I'm usually underwater. I'm a PADI scuba instructor trading dive instruction for boat time and tank refills somewhere warm. I'm also a qualified butler — strictly reserved for my future wife or an adventure client who needs a mountain butler.",
+  "contact": {
+    "email": "hello@jimmyb.co.za",
+    "phone": "+27 65 244 2069",
+    "github": "https://github.com/James-Burgess",
+    "githubHandle": "github.com/James-Burgess"
+  }
+}

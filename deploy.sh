@@ -29,6 +29,7 @@ fi
 if [ -f "v6/package.json" ]; then
     echo "Building v6 with Bun..."
     (cd v6 && bun install && bun run build)
+    bash v6/scripts/verify.sh
 fi
 
 # Sync v6 dist -> static root (protect archive/ from deletion)
@@ -64,7 +65,7 @@ rsync -av --delete "v5/dist/" "static/archive/version5/"
 echo "Done."
 echo ""
 echo "Routes:"
-echo "  /                   -> static/index.html              (v5)"
+echo "  /                   -> static/index.html              (v6)"
 echo "  /archive/version1/  -> static/archive/version1/       (v1)"
 echo "  /archive/version2/  -> static/archive/version2/       (v2)"
 echo "  /archive/version3/  -> static/archive/version3/       (v3)"

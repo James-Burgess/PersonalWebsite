@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import site from '../../data/site.json';
+
+const { identity, devGames, contact } = site;
+---
+<Base title={`dev-games — ${identity.name}`} description="Seven games and developer tools built by James Burgess.">
+  <header>
+    <p class="meta"><a href="/">← {identity.name}</a></p>
+    <h1>dev-games</h1>
+    <p>
+      A collection of games and game-related tools built for developers — password cracking,
+      competitive code benchmarking, Twitch bots, buzzword bingo, and office foosball scoring.
+    </p>
+  </header>
+
+  <main>
+    <dl>
+      {devGames.map((game) => (
+        <>
+          <dt>
+            <a href={game.url}>{game.name}</a> <small>[{game.lang}]</small>
+            {' '}
+            <small>
+              <a href={game.url}>[source]</a>
+              {game.demo && (
+                <>
+                  {' '}<a href={game.demo}>[play]</a>
+                </>
+              )}
+            </small>
+          </dt>
+          <dd>{game.description}</dd>
+        </>
+      ))}
+    </dl>
+  </main>
+
+  <footer>
+    <p>
+      <a href="/">[home]</a> ·
+      More on <a href={`${contact.github}?tab=repositories`}>GitHub</a> ·
+      <a href={identity.licenseUrl}>{identity.license}</a>
+    </p>
+  </footer>
+</Base>

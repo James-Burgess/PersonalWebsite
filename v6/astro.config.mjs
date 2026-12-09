@@ -1,8 +1,12 @@
-import { defineConfig } from 'astro/config'
+import { defineConfig } from 'astro/config';
 
 export default defineConfig({
   output: 'static',
-  distDir: 'dist',
+  outDir: './dist',
+  compressHTML: true,
+  build: {
+    inlineStylesheets: 'always',
+  },
   server: {
     host: true,
     port: 3000,
@@ -12,4 +16,4 @@ export default defineConfig({
       allowedHosts: ['sienna'],
     },
   },
-})
+});

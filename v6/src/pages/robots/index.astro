@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import site from '../../data/site.json';
+
+const { identity } = site;
+---
+<Base title={`robots — ${identity.name}`} description="Robots-only endpoint on jimmyb.co.za.">
+  <header>
+    <p class="meta"><a href="/">← {identity.name}</a></p>
+    <h1>This page is for robots only</h1>
+  </header>
+
+  <main>
+    <p>Nothing to see here, human.</p>
+    <p>
+      If you are a robot (or curious), send a crawler/LLM <code>User-Agent</code> or append any
+      query parameter to the URL — e.g. <a href="/robots?bot=1"><code>/robots?bot=1</code></a>.
+    </p>
+  </main>
+
+  <footer>
+    <p>
+      <a href="/">[home]</a> ·
+      <a href={identity.licenseUrl}>{identity.license}</a>
+    </p>
+  </footer>
+</Base>
