@@ -1,0 +1,18 @@
+cv/cv-index.js
+  h_db679823ff3b08 8
+static/dev-games/index.html
+  h_db679823ff3b08 12
+static/index.html
+  h_db679823ff3b08 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d0b12648328495393db037085784ed0b7524594f",
+  "prompts": {},
+  "humans": {
+    "h_db679823ff3b08": {
+      "author": "James-Burgess <mail@jimmyb.co.za>"
+    }
+  }
+}
