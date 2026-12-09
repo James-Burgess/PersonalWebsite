@@ -1,0 +1,38 @@
+name: Build static site
+
+on:
+  push:
+    branches-ignore:
+      - "dependabot/**"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Run deploy.sh
+        run: bash ./deploy.sh
+
+      - name: Commit updated static assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add static/
+          if git diff --cached --quiet; then
+            echo "No changes to static/ to commit."
+          else
+            git commit -m "chore: rebuild static/ via deploy.sh [skip ci]"
+            git push
+          fi
