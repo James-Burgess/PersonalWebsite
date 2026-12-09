@@ -31,7 +31,7 @@ jobs:
         run: bash ./deploy.sh
 
       - name: Install Wrangler
-        run: npm ci --prefix server
+        run: npm install --prefix server
 
       - name: Deploy to Cloudflare Workers (production)
         if: github.event_name == 'push' && github.ref == 'refs/heads/master'
